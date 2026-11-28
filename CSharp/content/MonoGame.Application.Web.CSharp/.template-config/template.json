@@ -1,0 +1,43 @@
+{
+    "author": "MonoGame Foundation",
+    "classifications": [
+        "MonoGame", "Games", "Browser", "WebGL2"
+    ],
+    "name": "MonoGame Web Application",
+    "groupIdentity": "MonoGame.Application.Web",
+    "identity": "MonoGame.Application.Web.CSharp",
+    "shortName": "mgweb",
+    "tags": {
+        "language": "C#",
+        "type": "project"
+    },
+    "primaryOutputs": [
+        {
+            "path": "MGNamespace.csproj"
+        }
+    ],
+    "sourceName": "MGNamespace",
+    "preferNameDirectory": true,
+    "description": "A MonoGame browser application using the WebGL2 backend.",
+    "postActions": [
+        {
+            "description": "Restore NuGet packages required by this project.",
+            "manualInstructions": [
+                {
+                    "text": "Install the WebAssembly tools workload with 'dotnet workload install wasm-tools', then run 'dotnet restore'."
+                }
+            ],
+            "actionId": "210D431B-A78B-4D2F-B762-4ED3E3EA9025",
+            "continueOnError": true
+        },
+        {
+            "description": "Add a MonoGame Content Builder project when you need game assets.",
+            "manualInstructions": [
+                {
+                    "text": "Use an existing MonoGame Content Builder project or create one with 'dotnet new mgcb', then import its 'BuildContent.targets' in your web project's .csproj."
+                }
+            ],
+            "actionId": "AC1156F7-BB77-4DB8-B28F-24EEBCCA1E5C"
+        }
+    ]
+}
