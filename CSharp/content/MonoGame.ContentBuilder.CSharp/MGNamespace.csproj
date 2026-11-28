@@ -10,8 +10,8 @@
     <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="MonoGame.Framework.Content.Pipeline" Version="3.8.5" />
-    <PackageReference Include="MonoGame.Framework.Native" Version="3.8.5">
+    <PackageReference Include="MonoGame.Framework.Content.Pipeline" Version="3.8.*-*" />
+    <PackageReference Include="MonoGame.Framework.Native" Version="3.8.*-*">
       <PrivateAssets>All</PrivateAssets>
     </PackageReference>
     <PackageReference Include="MonoGame.Library.FreeType" Version="2.13.2.*" />
@@ -22,6 +22,6 @@
     <PackageReference Include="MonoGame.Tool.FFmpeg" Version="7.0.0.*" />
     <PackageReference Include="MonoGame.Tool.FFprobe" Version="7.0.0.*" />
     <PackageReference Include="AssimpNetter" Version="6.0.5.0" ExcludeAssets="native;build" />
-    <PackageReference Include="MonoGame.Library.Assimp" Version="6.0.5.1" />
+    <PackageReference Include="MonoGame.Library.Assimp" Version="6.0.5.*" />
   </ItemGroup>
 </Project>

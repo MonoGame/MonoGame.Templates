@@ -13,11 +13,11 @@
     <ProjectReference Include="..\___SafeGameName___.Core\___SafeGameName___.Core.csproj" />
   </ItemGroup>
   <ItemGroup>
-      <UpToDateCheckInput Include="..\Content\Assets\**\*" />
+      <UpToDateCheckInput Include="..\___SafeGameName___.Content\Assets\**\*" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="MonoGame.Framework.Native" Version="3.8.5" />
-    <PackageReference Include="MonoGame.Runtime.Windows.DX12" Version="3.8.5" />
+    <PackageReference Include="MonoGame.Framework.Native" Version="3.8.*-*" />
+    <PackageReference Include="MonoGame.Runtime.Windows.DX12" Version="3.8.*-*" />
   </ItemGroup>
   <Import Project="..\___SafeGameName___.Content\BuildContent.targets" />
 </Project>
