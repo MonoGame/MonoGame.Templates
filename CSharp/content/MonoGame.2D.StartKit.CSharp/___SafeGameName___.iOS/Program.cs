@@ -1,4 +1,5 @@
 ﻿using ___SafeGameName___.Core;
+using System;
 using Foundation;
 using UIKit;
 
@@ -13,20 +14,16 @@ namespace ___SafeGameName___.iOS
         /// Initializes and starts the game by creating an instance of the 
         /// Game class and invoking its Run method.
         /// </summary>
-        internal static void RunGame()
+        internal static void RunGame(Action<UIWindow> attachWindow)
         {
-            _game = new ___SafeGameName___Game();
-            _game.Run();
-        }
+            bool firstRun = _game == null;
+            if (firstRun)
+                _game = new ___SafeGameName___Game();
 
-        /// <summary>
-        /// Called when the application has finished launching. 
-        /// This method starts the game by calling RunGame.
-        /// </summary>
-        /// <param name="app">The UIApplication instance representing the application.</param>
-        public override void FinishedLaunching(UIApplication app)
-        {
-            RunGame();
+            attachWindow(_game.Services.GetService<UIWindow>());
+
+            if (firstRun)
+                _game.Run();
         }
 
         /// <summary>
@@ -38,6 +35,31 @@ namespace ___SafeGameName___.iOS
         static void Main(string[] args)
         {
             UIApplication.Main(args, null, typeof(Program));
+        }
+    }
+
+    /// <summary>
+    /// Starts the game once the window scene connects. Named in Info.plist's scene manifest,
+    /// which apps built with the iOS 27 SDK or later must have.
+    /// </summary>
+    [Register("SceneDelegate")]
+    internal class SceneDelegate : UIResponder, IUIWindowSceneDelegate
+    {
+        [Export("window")]
+        public UIWindow Window { get; set; }
+
+        [Export("scene:willConnectToSession:options:")]
+        public void WillConnect(UIScene scene, UISceneSession session, UISceneConnectionOptions connectionOptions)
+        {
+            if (scene is not UIWindowScene windowScene)
+                return;
+
+            // MonoGame creates its window without a scene, and a window without one is never shown.
+            Program.RunGame(window =>
+            {
+                window.WindowScene = windowScene;
+                Window = window;
+            });
         }
     }
 }
