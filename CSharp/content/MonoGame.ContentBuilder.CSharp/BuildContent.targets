@@ -1,4 +1,9 @@
 <Project>
+  <!-- iOS: register with the SDK's bundle-resource collection (same extension point as MonoGame.Content.Builder.Task) -->
+  <PropertyGroup>
+    <CollectBundleResourcesDependsOn>BuildContent;AddGeneratedContentAssets;$(CollectBundleResourcesDependsOn)</CollectBundleResourcesDependsOn>
+  </PropertyGroup>
+
   <ItemGroup>
     <UpToDateCheckInput Include="$(MSBuildThisFileDirectory)Assets\**\*" />
   </ItemGroup>
