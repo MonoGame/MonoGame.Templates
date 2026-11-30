@@ -1,43 +1,38 @@
 ﻿using ___SafeGameName___.Core;
-using Foundation;
+using System;
 using UIKit;
 
 namespace ___SafeGameName___.iOS
 {
-    [Register("AppDelegate")]
-    internal class Program : UIApplicationDelegate
+    internal class Program : UIResponder, IUIApplicationDelegate, IUIWindowSceneDelegate
     {
         private static ___SafeGameName___Game _game;
 
-        /// <summary>
-        /// Initializes and starts the game by creating an instance of the 
-        /// Game class and invoking its Run method.
-        /// </summary>
-        internal static void RunGame()
-        {
-            _game = new ___SafeGameName___Game();
-            _game.Run();
-        }
-
-        /// <summary>
-        /// Called when the application has finished launching. 
-        /// This method starts the game by calling RunGame.
-        /// </summary>
-        /// <param name="app">The UIApplication instance representing the application.</param>
-        public override void FinishedLaunching(UIApplication app)
-        {
-            RunGame();
-        }
-
-        /// <summary>
-        /// The main entry point for the application. 
-        /// This sets up the application and specifies the UIApplicationDelegate 
-        /// class to handle application lifecycle events.
-        /// </summary>
-        /// <param name="args">Command-line arguments passed to the application.</param>
         static void Main(string[] args)
         {
             UIApplication.Main(args, null, typeof(Program));
+        }
+
+        public UISceneConfiguration GetConfiguration(UIApplication application, UISceneSession connectingSceneSession, UISceneConnectionOptions options)
+        {
+            var configuration = new UISceneConfiguration("Default Configuration", connectingSceneSession.Role);
+            configuration.DelegateType = typeof(Program);
+            return configuration;
+        }
+
+        public void WillConnect(UIScene scene, UISceneSession session, UISceneConnectionOptions connectionOptions)
+        {
+            if (scene is not UIWindowScene windowScene)
+                return;
+
+            bool firstRun = _game == null;
+            if (firstRun)
+                _game = new ___SafeGameName___Game();
+
+            _game.Services.GetService<UIWindow>().WindowScene = windowScene;
+
+            if (firstRun)
+                _game.Run();
         }
     }
 }

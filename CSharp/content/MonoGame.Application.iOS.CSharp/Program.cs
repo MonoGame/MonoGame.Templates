@@ -1,31 +1,37 @@
 ﻿using System;
-using Foundation;
 using UIKit;
 
 namespace MGNamespace
 {
-    [Register("AppDelegate")]
-    class Program : UIApplicationDelegate
+    internal class Program : UIResponder, IUIApplicationDelegate, IUIWindowSceneDelegate
     {
         private static Game1 game;
 
-        internal static void RunGame()
-        {
-            game = new Game1();
-            game.Run();
-        }
-
-        /// <summary>
-        /// The main entry point for the application.
-        /// </summary>
         static void Main(string[] args)
         {
             UIApplication.Main(args, null, typeof(Program));
         }
 
-        public override void FinishedLaunching(UIApplication app)
+        public UISceneConfiguration GetConfiguration(UIApplication application, UISceneSession connectingSceneSession, UISceneConnectionOptions options)
         {
-            RunGame();
+            var configuration = new UISceneConfiguration("Default Configuration", connectingSceneSession.Role);
+            configuration.DelegateType = typeof(Program);
+            return configuration;
+        }
+
+        public void WillConnect(UIScene scene, UISceneSession session, UISceneConnectionOptions connectionOptions)
+        {
+            if (scene is not UIWindowScene windowScene)
+                return;
+
+            bool firstRun = game == null;
+            if (firstRun)
+                game = new Game1();
+
+            game.Services.GetService<UIWindow>().WindowScene = windowScene;
+
+            if (firstRun)
+                game.Run();
         }
     }
 }
