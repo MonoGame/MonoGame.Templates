@@ -735,6 +735,8 @@ namespace ___SafeGameName___.Core
             Player.Reset(start);
         }
 
+        private static readonly RasterizerState scissorRasterizer = new RasterizerState { ScissorTestEnable = true };
+
         /// <summary>
         /// Draws everything in the level, including background layers, tiles, entities (gems, player, enemies),
         /// foreground layers, and the HUD. This method ensures that all elements are rendered in the correct order
@@ -750,16 +752,28 @@ namespace ___SafeGameName___.Core
             // Get the global transformation scale for consistent rendering across resolutions.
             float transformScale = screenManager.GlobalTransformation.M11;
 
+            // Clip to the base screen, to avoid spillage into the letterbox areas
+            GraphicsDevice graphicsDevice = spriteBatch.GraphicsDevice;
+            Rectangle previousScissor = graphicsDevice.ScissorRectangle;
+            Vector2 topLeft = Vector2.Transform(Vector2.Zero, screenManager.GlobalTransformation);
+            Vector2 bottomRight = Vector2.Transform(screenManager.BaseScreenSize, screenManager.GlobalTransformation);
+            Rectangle baseScreen = new Rectangle(
+                (int)Math.Round(topLeft.X),
+                (int)Math.Round(topLeft.Y),
+                (int)Math.Round(bottomRight.X - topLeft.X),
+                (int)Math.Round(bottomRight.Y - topLeft.Y));
+            graphicsDevice.ScissorRectangle = Rectangle.Intersect(baseScreen, graphicsDevice.Viewport.Bounds);
+
             // Draw background layers (layers behind entities).
             for (int i = 0; i <= EntityLayer; ++i)
             {
-                spriteBatch.Begin(SpriteSortMode.Deferred, null, null, null, null, null, screenManager.GlobalTransformation);
+                spriteBatch.Begin(SpriteSortMode.Deferred, null, null, null, scissorRasterizer, null, screenManager.GlobalTransformation);
                 layers[i].Draw(gameTime, spriteBatch, cameraPosition / transformScale);
                 spriteBatch.End();
             }
 
             // Draw main game elements (tiles, gems, player, enemies) with camera transformation.
-            spriteBatch.Begin(SpriteSortMode.Deferred, null, null, null, null, null, cameraTransform * screenManager.GlobalTransformation);
+            spriteBatch.Begin(SpriteSortMode.Deferred, null, null, null, scissorRasterizer, null, cameraTransform * screenManager.GlobalTransformation);
 
             DrawTiles(spriteBatch);
 
@@ -791,18 +805,20 @@ namespace ___SafeGameName___.Core
             // Draw foreground layers (layers in front of entities).
             for (int i = EntityLayer + 1; i < layers.Length; ++i)
             {
-                spriteBatch.Begin(SpriteSortMode.Deferred, null, null, null, null, null, screenManager.GlobalTransformation);
+                spriteBatch.Begin(SpriteSortMode.Deferred, null, null, null, scissorRasterizer, null, screenManager.GlobalTransformation);
                 layers[i].Draw(gameTime, spriteBatch, cameraPosition / transformScale);
                 spriteBatch.End();
             }
 
             // Draw the HUD (time, score, backpack, etc.).
-            spriteBatch.Begin(SpriteSortMode.Deferred, null, null, null, null, null, screenManager.GlobalTransformation);
+            spriteBatch.Begin(SpriteSortMode.Deferred, null, null, null, scissorRasterizer, null, screenManager.GlobalTransformation);
 
             particleManager.Draw(spriteBatch);
             DrawHud(spriteBatch);
 
             spriteBatch.End();
+
+            graphicsDevice.ScissorRectangle = previousScissor;
         }
 
         /// <summary>
