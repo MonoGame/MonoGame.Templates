@@ -4,9 +4,14 @@
     <OutputType>Exe</OutputType>
     <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
     <CodesignKey>iPhone Developer</CodesignKey>
+    <MonoGamePlatform>iOS</MonoGamePlatform>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Content/**</DefaultItemExcludes>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="MonoGame.Content.Builder.Task" Version="3.8.*-*" />
     <PackageReference Include="MonoGame.Framework.iOS" Version="3.8.*-*" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Content/Assets/**;Content/Builder/**" />
+  </ItemGroup>
+  <Import Project="Content/BuildContent.targets" Condition="Exists('Content/BuildContent.targets')" />
 </Project>

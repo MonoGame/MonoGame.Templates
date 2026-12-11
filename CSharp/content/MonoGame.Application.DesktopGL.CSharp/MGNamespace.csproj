@@ -5,6 +5,8 @@
     <RollForward>Major</RollForward>
     <PublishReadyToRun>false</PublishReadyToRun>
     <TieredCompilation>false</TieredCompilation>
+    <MonoGamePlatform>DesktopGL</MonoGamePlatform>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Content/**</DefaultItemExcludes>
   </PropertyGroup>
   <PropertyGroup>
     <ApplicationManifest>app.manifest</ApplicationManifest>
@@ -24,6 +26,9 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="MonoGame.Framework.DesktopGL" Version="3.8.*-*" />
-    <PackageReference Include="MonoGame.Content.Builder.Task" Version="3.8.*-*" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Content/Assets/**;Content/Builder/**" />
+  </ItemGroup>
+  <Import Project="Content/BuildContent.targets" Condition="Exists('Content/BuildContent.targets')" />
 </Project>

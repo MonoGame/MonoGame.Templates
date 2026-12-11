@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="MGNamespace.csproj" />
+  <Project Path="Content/Content.csproj">
+    <Build Project="false" />
+  </Project>
+</Solution>

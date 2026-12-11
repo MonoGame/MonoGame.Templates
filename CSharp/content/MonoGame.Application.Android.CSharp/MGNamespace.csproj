@@ -6,9 +6,14 @@
     <ApplicationId>com.companyname.MGNamespace</ApplicationId>
     <ApplicationVersion>1</ApplicationVersion>
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <MonoGamePlatform>Android</MonoGamePlatform>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Content/**</DefaultItemExcludes>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="MonoGame.Content.Builder.Task" Version="3.8.*-*" />
     <PackageReference Include="MonoGame.Framework.Android" Version="3.8.*-*" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Content/Assets/**;Content/Builder/**" />
+  </ItemGroup>
+  <Import Project="Content/BuildContent.targets" Condition="Exists('Content/BuildContent.targets')" />
 </Project>
