@@ -17,6 +17,36 @@
         }
     ],
     "sourceName": "MGNamespace",
+    "symbols": {
+        "no-content": {
+            "type": "parameter",
+            "datatype": "bool",
+            "defaultValue": "false",
+            "description": "Do not add a Content Builder project."
+        },
+        "ContentProjectFile": {
+            "type": "generated",
+            "generator": "constant",
+            "parameters": { "value": "$(MSBuildThisFileDirectory)Content.csproj" },
+            "replaces": "$(MSBuildThisFileDirectory)MGNamespace.csproj"
+        }
+    },
+    "sources": [
+        {
+            "source": "./",
+            "target": "./",
+            "modifiers": [
+                { "condition": "(no-content)", "exclude": [ "MGNamespace.slnx" ] }
+            ]
+        },
+        {
+            "source": "../MonoGame.ContentBuilder.CSharp/",
+            "target": "./Content/",
+            "condition": "(!no-content)",
+            "exclude": [ ".template.config/**", "bin/**", "obj/**" ],
+            "rename": { "MGNamespace.csproj": "Content.csproj" }
+        }
+    ],
     "preferNameDirectory": "true",
     "description": "A MonoGame game project for Windows, Linux and macOS using Vulkan.",
     "postActions": [

@@ -6,6 +6,7 @@
     <PublishReadyToRun>false</PublishReadyToRun>
     <TieredCompilation>false</TieredCompilation>
     <MonoGamePlatform>DesktopGL</MonoGamePlatform>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Content/**</DefaultItemExcludes>
   </PropertyGroup>
   <PropertyGroup>
     <ApplicationManifest>app.manifest</ApplicationManifest>
@@ -29,4 +30,8 @@
     <PackageReference Include="MonoGame.Runtime.Mac.DesktopGL4" Version="3.8.*-*" />
     <PackageReference Include="MonoGame.Runtime.Linux.DesktopGL4" Version="3.8.*-*" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Content/Assets/**;Content/Builder/**" />
+  </ItemGroup>
+  <Import Project="Content/BuildContent.targets" Condition="Exists('Content/BuildContent.targets')" />
 </Project>

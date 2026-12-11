@@ -21,13 +21,6 @@
     <Compile Remove="**\*" />
   </ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Include="JsonPoke.MSBuild" Version="1.0.9">
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-      <PrivateAssets>all</PrivateAssets>
-    </PackageReference>
-  </ItemGroup>
-
   <Target Name="SetMGPackageReferenceVersions" BeforeTargets="CoreBuild">
     <ItemGroup>
       <MGProjects Include="content\**\*.csproj" />
@@ -42,36 +35,5 @@
       XmlInputPath="%(MGProjects.Identity)"
       Query="/Project/ItemGroup/PackageReference[starts-with(@Include, 'MonoGame.Runtime')]/@Version"
       Value="$(MonoGameVersion)" />
-
-    <XmlPoke
-      XmlInputPath="%(MGProjects.Identity)"
-      Query="/Project/ItemGroup/PackageReference[starts-with(@Include, 'MonoGame.Content')]/@Version"
-      Value="$(MonoGameVersion)" />
-
-    <ItemGroup>
-      <MGToolManifest Include="**\.config\dotnet-tools.json" />
-    </ItemGroup>
-    
-    <!-- For dotnet tools -->
-    <JsonPoke
-      JsonInputPath="%(MGToolManifest.Identity)"
-      JPath="tools.dotnet-mgcb.version"
-      JValue="$(Version)" />
-    <JsonPoke
-      JsonInputPath="%(MGToolManifest.Identity)"
-      JPath="tools.dotnet-mgcb-editor.version"
-      JValue="$(Version)" />
-    <JsonPoke
-      JsonInputPath="%(MGToolManifest.Identity)"
-      JPath="tools.dotnet-mgcb-editor-windows.version"
-      JValue="$(Version)" />
-    <JsonPoke
-      JsonInputPath="%(MGToolManifest.Identity)"
-      JPath="tools.dotnet-mgcb-editor-mac.version"
-      JValue="$(Version)" />
-    <JsonPoke
-      JsonInputPath="%(MGToolManifest.Identity)"
-      JPath="tools.dotnet-mgcb-editor-linux.version"
-      JValue="$(Version)" />
   </Target>
 </Project>

@@ -17,6 +17,36 @@
         }
     ],
     "sourceName": "MGNamespace",
+    "symbols": {
+        "no-content": {
+            "type": "parameter",
+            "datatype": "bool",
+            "defaultValue": "false",
+            "description": "Do not add a Content Builder project."
+        },
+        "ContentProjectFile": {
+            "type": "generated",
+            "generator": "constant",
+            "parameters": { "value": "$(MSBuildThisFileDirectory)Content.csproj" },
+            "replaces": "$(MSBuildThisFileDirectory)MGNamespace.csproj"
+        }
+    },
+    "sources": [
+        {
+            "source": "./",
+            "target": "./",
+            "modifiers": [
+                { "condition": "(no-content)", "exclude": [ "MGNamespace.slnx" ] }
+            ]
+        },
+        {
+            "source": "../MonoGame.ContentBuilder.CSharp/",
+            "target": "./Content/",
+            "condition": "(!no-content)",
+            "exclude": [ ".template.config/**", "bin/**", "obj/**" ],
+            "rename": { "MGNamespace.csproj": "Content.csproj" }
+        }
+    ],
     "preferNameDirectory": true,
     "description": "A MonoGame browser application using the WebGL2 backend.",
     "postActions": [
@@ -24,20 +54,11 @@
             "description": "Restore NuGet packages required by this project.",
             "manualInstructions": [
                 {
-                    "text": "Install the WebAssembly tools workload with 'dotnet workload install wasm-tools', then run 'dotnet restore'."
+                    "text": "Install the .NET 10 WebAssembly tools workload with 'dotnet workload install wasm-tools' (or wasm-tools-net10 with .NET 11), then run 'dotnet restore'."
                 }
             ],
             "actionId": "210D431B-A78B-4D2F-B762-4ED3E3EA9025",
             "continueOnError": true
-        },
-        {
-            "description": "Add a MonoGame Content Builder project when you need game assets.",
-            "manualInstructions": [
-                {
-                    "text": "Use an existing MonoGame Content Builder project or create one with 'dotnet new mgcb', then import its 'BuildContent.targets' in your web project's .csproj."
-                }
-            ],
-            "actionId": "AC1156F7-BB77-4DB8-B28F-24EEBCCA1E5C"
         }
     ]
 }
