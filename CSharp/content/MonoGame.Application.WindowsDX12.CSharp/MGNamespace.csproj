@@ -12,7 +12,20 @@
     <ApplicationIcon>Icon.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
+    <None Remove="Icon.ico" />
+    <None Remove="Icon.bmp" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Icon.ico">
+      <LogicalName>Icon.ico</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Icon.bmp">
+      <LogicalName>Icon.bmp</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="MonoGame.Framework.Native" Version="3.8.*-*" />
     <PackageReference Include="MonoGame.Runtime.Windows.DX12" Version="3.8.*-*" />
   </ItemGroup>
+  <Import Project="../Content/BuildContent.targets" Condition="Exists('../Content/BuildContent.targets')" />
 </Project>

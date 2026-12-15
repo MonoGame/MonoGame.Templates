@@ -13,10 +13,60 @@
     },
     "primaryOutputs": [
         {
+            "condition": "(!no-content)",
+            "path": "MGNamespace/MGNamespace.csproj"
+        },
+        {
+            "condition": "(no-content)",
             "path": "MGNamespace.csproj"
         }
     ],
     "sourceName": "MGNamespace",
+    "symbols": {
+        "no-content": {
+            "type": "parameter",
+            "datatype": "bool",
+            "defaultValue": "false",
+            "description": "Do not add a Content Builder project."
+        },
+        "ContentProjectFile": {
+            "type": "generated",
+            "generator": "constant",
+            "parameters": { "value": "$(MSBuildThisFileDirectory)Content.csproj" },
+            "replaces": "$(MSBuildThisFileDirectory)MGNamespace.csproj"
+        }
+    },
+    "sources": [
+        {
+            "source": "./",
+            "target": "./MGNamespace/",
+            "condition": "(!no-content)",
+            "modifiers": [
+                { "exclude": [ "MGNamespace.slnx", ".vscode/**" ] }
+            ]
+        },
+        {
+            "source": "./",
+            "target": "./",
+            "condition": "(no-content)",
+            "modifiers": [
+                { "exclude": [ "MGNamespace.slnx" ] }
+            ]
+        },
+        {
+            "source": "./",
+            "target": "./",
+            "condition": "(!no-content)",
+            "include": [ "MGNamespace.slnx", ".vscode/**" ]
+        },
+        {
+            "source": "../MonoGame.ContentBuilder.CSharp/",
+            "target": "./Content/",
+            "condition": "(!no-content)",
+            "exclude": [ ".template.config/**", "bin/**", "obj/**" ],
+            "rename": { "MGNamespace.csproj": "Content.csproj" }
+        }
+    ],
     "preferNameDirectory": "true",
     "description": "A MonoGame game project for Windows using DirectX 12.",
     "postActions": [

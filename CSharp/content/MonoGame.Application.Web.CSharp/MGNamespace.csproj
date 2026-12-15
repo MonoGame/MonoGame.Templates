@@ -3,9 +3,9 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
-    <Nullable>enable</Nullable>
     <WasmBuildNative>true</WasmBuildNative>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <MonoGamePlatform>WebGL2</MonoGamePlatform>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">
@@ -16,4 +16,9 @@
     <PackageReference Include="MonoGame.Framework.Native" Version="3.8.*-*" />
     <PackageReference Include="MonoGame.Runtime.Browser.WebGL2" Version="3.8.*-*" />
   </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Content/Assets/**;Content/Builder/**" />
+  </ItemGroup>
+  <Import Project="../Content/BuildContent.targets" Condition="Exists('../Content/BuildContent.targets')" />
 </Project>

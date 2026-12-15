@@ -9,8 +9,8 @@
   </ItemGroup>
 
   <Target Name="BuildContent" AfterTargets="BeforeBuild" Condition="'$(DesignTimeBuild)' != 'true'">
-    <MSBuild Projects="$(MSBuildThisFileDirectory)MGNamespace.csproj" Targets="Restore" Properties="MSBuildRestoreSessionId=ContentBuilder" RemoveProperties="Configuration;TargetFramework;RuntimeIdentifier;RuntimeIdentifiers" />
-    <MSBuild Projects="$(MSBuildThisFileDirectory)MGNamespace.csproj" Targets="Build" RemoveProperties="Configuration;TargetFramework;RuntimeIdentifier;RuntimeIdentifiers">
+    <MSBuild Projects="$(MSBuildThisFileDirectory)MGNamespace.csproj" Targets="Restore" Properties="MSBuildRestoreSessionId=ContentBuilder" RemoveProperties="Configuration;TargetFramework;RuntimeIdentifier;RuntimeIdentifiers;SelfContained" />
+    <MSBuild Projects="$(MSBuildThisFileDirectory)MGNamespace.csproj" Targets="Build" RemoveProperties="Configuration;TargetFramework;RuntimeIdentifier;RuntimeIdentifiers;SelfContained">
       <Output TaskParameter="TargetOutputs" ItemName="_ContentBuilderAssembly" />
     </MSBuild>
     <PropertyGroup>

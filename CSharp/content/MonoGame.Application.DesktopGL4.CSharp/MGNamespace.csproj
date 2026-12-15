@@ -29,4 +29,5 @@
     <PackageReference Include="MonoGame.Runtime.Mac.DesktopGL4" Version="3.8.*-*" />
     <PackageReference Include="MonoGame.Runtime.Linux.DesktopGL4" Version="3.8.*-*" />
   </ItemGroup>
+  <Import Project="../Content/BuildContent.targets" Condition="Exists('../Content/BuildContent.targets')" />
 </Project>

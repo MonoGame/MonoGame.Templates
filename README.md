@@ -6,34 +6,35 @@ MonoGame repo to hold our project/item templates.
 
 > [!NOTE]
 >
-> When creating your projects from these templates, use commands like `dotnet new mg2dstartkit -n {SomeName}`.
+> When creating your projects from these templates, use commands like `dotnet new mgdesktopgl4 -n {SomeName}`.
 
 | Name | Short Code | Description |
 | - | - | - |
 | MonoGame "EmptyGame" template | monogame / mg-emptygame | A single template for creating a multi-platform game project, including the Content Builder. |
-| 2D StartKit | mg2dstartkit | A solution with a shared "Core" library and "Project" definitions for DesktopGL, iOS, and Android. |
-| Blank 2D StartKit | mgblank2dstartkit | A complete solution, complete with content, with a shared "Core" library and "Project" definitions for DesktopGL, iOS, and Android. |
+| Web | mgweb | [A blank Web MonoGame project](https://docs.monogame.net/articles/getting_started/web.html) |
 | Android | mgandroid | A blank Android MonoGame project |
+| Cross-Platform desktop (GL4) | mgdesktopgl4 | A blank Desktop GL4 MonoGame project |
+| Cross-Platform desktop (Vulkan) | mgdesktopvk | A blank Desktop Vulkan MonoGame project |
 | Cross-Platform desktop | mgdesktopgl | A blank Desktop GL MonoGame project |
 | iOS | mgios | A blank iOS MonoGame project |
+| Windows DirectX12 | mgwindowsdx12 | A blank Windows DX12 MonoGame project |
 | Windows DirectX11 | mgwindowsdx | A blank Windows DX11 MonoGame project |
 | Game Library | mglib | A blank MonoGame class library project, including MG references. |
 | Content Builder Project | mgcb | A template Content Builder project, with default Builder script and Assets folder. |
 | Content Pipeline Extension | mgpipeline | A template Content Pipeline Extension project. |
 
-> [!Note]
-> Legacy Templates
->
-> - Shared Library - mgshared - Legacy Xamarin template.
+## Creating a project with no Content
 
-## Preview Project Templates
+Each of the platform project templates also includes an option to **Exclude** the content project (included by default).  To create a project without a Content Project simply provide the `--no-content` argument, for example:
 
-| Name | Short Code | Description |
-| - | - | - |
-| Content Builder StartKit | mg2dmgcbstartkit | Demo project complete with solution and content. Includes new VK/DX12 targets. |
-| Content Builder Blank StartKit | mgblankmgcbstartkit | Demo solution without content. Includes new VK/DX12 targets. |
+`dotnet new mgdesktopgl4 -n MyGame --no-content`
 
-## Rules for Project naming
+This will generate the same project without the attached content project or a `slnx` solution file.
+
+> [!NOTE]
+> This does not include the libraries and item templates or the "Empty Game" project.
+
+## Rules for Project Naming
 
 You **MUST** follow the standard .NET conventions when naming projects:
 
@@ -44,7 +45,6 @@ You **MUST** follow the standard .NET conventions when naming projects:
 ## Item Templates
 
 > [!NOTE]
->
 > When creating your items from these templates, use commands like `dotnet new mgsf -n {SomeName}`.
 
 | Name | Short Code | Description |
@@ -58,13 +58,19 @@ You **MUST** follow the standard .NET conventions when naming projects:
 >
 > `dotnet new mgsf -n {SomeName} --IncludeFont`
 >
-> *Note this will error if the font file already exists in the directory.
+> *Note* This will error if the font file already exists in the directory.
 
 > [!TIP]
 > We recommend when using the "Content Pipeline Extension" Item template, to also use the `-o` argument to place it in its own folder.  Not mandatory.
 >
-> E.G.
+> e.g.
 > `dotnet new mgpipelineitem -n {SomeName} -o {SomeFolderName}`
+
+## A note about .NET versions
+
+All the current MonoGame templates target `.NET 10`.  If you have `.NET 11` installed, then you will need to use the `net 10` wasm tools (or upgrade the project to `.NET 11`) for web, as it has a specific workload requirement.
+
+`dotnet workload install wasm-tools-net10` instead of `dotnet workload install wasm-tools`
 
 ## Support and Contributions
 
@@ -76,8 +82,6 @@ If you are interested in contributing fixes or features to MonoGame, please read
 
 ### Subscription
 
-If you would like to help the project by supporting us financially, consider supporting us via a subscription for the price of a monthly coffee.
-
-Money goes towards hosting, new hardware and if enough people subscribe a dedicated developer.
+If you would like to help the project by supporting us financially, or consider supporting us via a subscription for the price of a monthly coffee.
 
 There are several options on our [Donation Page](https://monogame.net/donate/).

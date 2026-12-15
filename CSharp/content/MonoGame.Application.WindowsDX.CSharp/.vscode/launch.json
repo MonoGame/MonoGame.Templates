@@ -8,7 +8,11 @@
         "name": "C#: MGNamespace Debug",
         "type": "dotnet",
         "request": "launch",
+//#if (no-content)
         "projectPath": "${workspaceFolder}/MGNamespace.csproj"
+//#else
+        "projectPath": "${workspaceFolder}/MGNamespace/MGNamespace.csproj"
+//#endif
       }
     ],
   }
