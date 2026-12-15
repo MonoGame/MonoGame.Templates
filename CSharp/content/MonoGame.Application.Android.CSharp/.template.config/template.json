@@ -13,6 +13,11 @@
     },
     "primaryOutputs": [
         {
+            "condition": "(!no-content)",
+            "path": "MGNamespace/MGNamespace.csproj"
+        },
+        {
+            "condition": "(no-content)",
             "path": "MGNamespace.csproj"
         }
     ],
@@ -34,10 +39,25 @@
     "sources": [
         {
             "source": "./",
-            "target": "./",
+            "target": "./MGNamespace/",
+            "condition": "(!no-content)",
             "modifiers": [
-                { "condition": "(no-content)", "exclude": [ "MGNamespace.slnx" ] }
+                { "exclude": [ "MGNamespace.slnx", ".vscode/**" ] }
             ]
+        },
+        {
+            "source": "./",
+            "target": "./",
+            "condition": "(no-content)",
+            "modifiers": [
+                { "exclude": [ "MGNamespace.slnx" ] }
+            ]
+        },
+        {
+            "source": "./",
+            "target": "./",
+            "condition": "(!no-content)",
+            "include": [ "MGNamespace.slnx", ".vscode/**" ]
         },
         {
             "source": "../MonoGame.ContentBuilder.CSharp/",

@@ -3,11 +3,9 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
-    <Nullable>enable</Nullable>
     <WasmBuildNative>true</WasmBuildNative>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <MonoGamePlatform>WebGL2</MonoGamePlatform>
-    <DefaultItemExcludes>$(DefaultItemExcludes);Content/**</DefaultItemExcludes>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">
@@ -22,5 +20,5 @@
   <ItemGroup>
     <None Include="Content/Assets/**;Content/Builder/**" />
   </ItemGroup>
-  <Import Project="Content/BuildContent.targets" Condition="Exists('Content/BuildContent.targets')" />
+  <Import Project="../Content/BuildContent.targets" Condition="Exists('../Content/BuildContent.targets')" />
 </Project>
