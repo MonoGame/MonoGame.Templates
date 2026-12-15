@@ -17,7 +17,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Content Include="content\**\*" Exclude="content\**\.DS_Store;content\**\bin;content\**\obj" />
+    <Content Include="content\**\*" Exclude="content\**\.DS_Store;content\**\bin\**;content\**\obj\**;content\**\.vs\**;content\**\*.user" />
     <Compile Remove="**\*" />
   </ItemGroup>
 
