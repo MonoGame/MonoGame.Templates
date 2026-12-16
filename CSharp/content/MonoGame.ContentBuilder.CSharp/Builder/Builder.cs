@@ -30,6 +30,8 @@ else
 
 return builder.FailedToBuild > 0 ? -1 : 0;
 
+namespace MGNamespace;
+
 public class Builder : ContentBuilder
 {
     public override IContentCollection GetContentCollection()
